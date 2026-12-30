@@ -1,0 +1,11 @@
+**/.pbi/
+.vs/
+~$*
+.env
+*.local.*
+*.log
+*.bak
+*.mdf
+*.ldf
+*.zip
+/AGENTS.MD

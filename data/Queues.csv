@@ -1,0 +1,4 @@
+"QueueID","QueueCode","QueueName"
+"1","ORD","Order changes"
+"2","DLV","Delivery issues"
+"3","RET","Returns"

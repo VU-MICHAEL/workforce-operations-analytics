@@ -1,0 +1,25 @@
+Requests = COUNTROWS(Tickets) + 0
+
+Eligible requests = SUM(Tickets[Eligible]) + 0
+
+On time = SUM(Tickets[Met]) + 0
+
+Misses = [Eligible requests] - [On time]
+
+Service rate = DIVIDE([On time],[Eligible requests])
+
+Short hours = DIVIDE(SUM(Coverage[Shortage]),60)
+
+Coverage rate = DIVIDE(SUM(Coverage[Worked]),SUM(Coverage[Required]))
+
+Absence rate = DIVIDE(SUM(Coverage[Lost]),SUM(Coverage[Planned]))
+
+Worked hours = SUM(Coverage[Worked])/60
+
+Required hours = SUM(Coverage[Required])/60
+
+Scheduled hours = SUM(Coverage[Planned])/60
+
+Flagged blocks = SUMX(CROSSJOIN(VALUES('Calendar'[WorkDate]),VALUES(Queues[QueueID]),VALUES(Periods[BlockID])),IF([Eligible requests]>=20 && [Service rate]<0.9 && [Short hours]>0,1,0))
+
+Four week flags = VAR w = MAX('Calendar'[WeekNo]) RETURN IF(w>=4,CALCULATE([Flagged blocks],REMOVEFILTERS('Calendar'[WorkDate]),FILTER(ALL('Calendar'[WeekNo]),'Calendar'[WeekNo]>w-4 && 'Calendar'[WeekNo]<=w)))
