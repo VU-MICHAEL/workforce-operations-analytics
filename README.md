@@ -4,7 +4,9 @@
 
 **Trial a four-hour Monday shift from Returns to Delivery.** Keeping two hours in reserve would have allowed three moves, covering **12 of 23 missing hours**. The effect on reply times is untested.
 
-[2-minute video (MP4)](https://github.com/VU-MICHAEL/workforce-operations-analytics/raw/refs/heads/main/docs/Walkthrough.mp4) · [Power BI](powerbi/Workforce.pbix) · [Excel](excel/Operations.xlsx) · [Decision brief](Decision.md)
+[Written walkthrough](docs/Walkthrough.md) · [Power BI](powerbi/Workforce.pbix) · [Excel](excel/Operations.xlsx) · [Decision brief](Decision.md)
+
+*Video walkthrough in progress.*
 
 ![Power BI service dashboard showing 2,150 missed deadlines and 236 uncovered hours](images/Service.jpg)
 
@@ -18,4 +20,4 @@
 | [Power BI](docs/Walkthrough.md#power-bi) | Filter two fact tables through shared dimensions and calculate weighted rates in [DAX](powerbi/Measures.dax) |
 | [QA](docs/Walkthrough.md#quality-checks) | Test deadlines and reconcile all 546 blocks across SQL, Excel and Power BI |
 
-[Technical walkthrough](docs/Walkthrough.md) · [Data model](Design.md) · [Setup and tests](docs/Verification.md)
+[Data model](Design.md) · [Setup and tests](docs/Verification.md)
