@@ -5,9 +5,9 @@ The test evidence below covers the synthetic snapshot. No external stakeholder a
 | Requirement | Evidence and observed result |
 |---|---|
 | B1 · Shortfall | The 546 SQL blocks total 14,160 uncovered minutes. Excel reconstructed 236 hours from unpivoted plan minutes and worked time. DAX returned 236. |
-| B2 · Service | [Boundary tests](../tests/04-boundaries.sql) passed at 119:59, 120:00 and 120:01. An unanswered case due at cutoff failed and an early response to a later-due ticket was excluded. All 24,001 simulated requests were eligible. |
+| B2 · Service | [Boundary tests](../tests/04-boundaries.sql) passed at 7,199, 7,200 and 7,201 seconds. The model counted an unanswered case due at cutoff as a miss and excluded a later-due ticket despite an early reply. All 24,001 simulated requests were eligible. |
 | B3 · History | [Release tests](../tests/03-release.sql) passed. No overlapping assignments or double bookings. Agent 12 transfers on 16 February. The replay matched all eight source tables in both directions. |
-| B4 · Incident | The deliberate bad join below inflated worked minutes by 77 times. The reporting views and regression checks use the correct grain. |
+| B4 · Incident | The deliberate bad join below multiplied worked minutes by 77. The reporting views and regression checks use the correct grain. |
 | B5 · Reconciliation | 24,001 requests, 21,851 on time, 2,150 misses. Excel refreshed the three M queries, passed all seven sheet checks and matched 546 keys. DAX matched 546 keys and six components per key. |
 | B6 · Decision | The last complete week ranks Monday delivery mornings first. Four qualifying occurrences, 1,380 uncovered minutes, 112 misses. [Recommendation and follow-up](../Decision.md). |
 
@@ -55,10 +55,8 @@ The Excel builder uses the included layout workbook, the generated model and des
 
 With the report open and refreshed, run `./scripts/check-model.ps1 -Port PORT` using its Desktop Analysis Services port. The script expects the ADOMD library in the default SSMS 22 installation directory. The Microsoft Store edition writes the session port to Data/msmdsrv.port.txt under the active AnalysisServicesWorkspaces directory. Choose the workspace for this report. The port changes when Desktop restarts.
 
-The Desktop check matched all 546 groups for intake, eligibility, on-time replies, worked minutes, shortage and flag. The revised workbook and decision scenario use the same underlying dataset. No DAX or PBIX changes were required.
+The Desktop check matched all 546 groups for intake, eligibility, on-time replies, worked minutes, shortage and flag. The workbook and the Power BI report use the same snapshot.
 
 ## Scope
 
 All reporting inputs are packaged snapshots. Refresh replays the release without live credentials. New source data requires rebuilding the packages. The tests, examples and written findings target release 1.1. No production integration, stakeholder sign-off or real service improvement is claimed.
-
-
